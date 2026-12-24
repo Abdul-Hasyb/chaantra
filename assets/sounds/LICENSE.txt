@@ -1,0 +1,4 @@
+All sounds here are CC0 1.0 (public domain).
+soft/   the sounds Chaantra uses; soft/CREDITS.md names every recording
+kit/    the earlier sounds, no longer played: SFX Kit by Wyzowl - https://github.com/wyzowl/sfx-kit
+foley/  the earlier sounds, no longer played: https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds (Kenney.nl, BoundlessBen and others)

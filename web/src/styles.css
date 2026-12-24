@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The latin cut only; built into the stylesheet (see vite.config.ts). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* Design tokens. A dim edit room: plum-grey walls, paper-white ink (the paper his doodles are drawn on),
+   and one amber "cue" light that only ever means "this needs you". */
+:root {
+  --canvas: #f3f2f5;
+  --panel: #ffffff;
+  --raised: #eae8ef;
+  --line: #dedbe5;
+  --line-strong: #c6c1d1;
+  --text: #1d1a26;
+  --muted: #544e62;
+  --faint: #6b6579;
+  --cue: #9d5600;
+  --cue-soft: #fbecd6;
+  --ok: #197653;
+  --ok-soft: #ddf2e8;
+  --sched: #5a4fc4;
+  --sched-soft: #e8e5fb;
+  --bad: #c0303c;
+  --bad-soft: #fae3e5;
+  --paper: #fbf9f3;
+  --paper-ink: #211d2b;
+  --paper-faint: #78716b;
+  --paper-line: #e2ddd0;
+  --shadow: 0 24px 60px -20px rgba(29, 26, 38, 0.35), 0 2px 8px rgba(29, 26, 38, 0.08);
+}
+.dark {
+  --canvas: #17151e;
+  --panel: #1e1b27;
+  --raised: #2a2635;
+  --line: #312c3e;
+  --line-strong: #474059;
+  --text: #f0ede4;
+  --muted: #aba4b8;
+  --faint: #948da0;
+  --cue: #ffb347;
+  --cue-soft: #3a2a1c;
+  --ok: #5fcf9f;
+  --ok-soft: #1c3530;
+  --sched: #a69bff;
+  --sched-soft: #2c2748;
+  --bad: #ff7a80;
+  --bad-soft: #40212b;
+  --paper: #ddd8cb;
+  --paper-faint: #635d57;
+  --paper-line: #c9c3b3;
+  --shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.7), 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+@theme {
+  /* type scale: micro labels, small notes, body, lead, then the display face */
+  --text-micro: 11px;
+  --text-small: 12px;
+  --text-body: 13.5px;
+  --text-lead: 14.5px;
+  --text-sub: 17px;
+  --text-section: 21px;
+  --text-title: 30px;
+  --text-hero: 44px;
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Geist Sans", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-faint: var(--paper-faint);
+  --color-paper-line: var(--paper-line);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-cue: var(--cue);
+  --color-cue-soft: var(--cue-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-sched: var(--sched);
+  --color-sched-soft: var(--sched-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  overflow: hidden;  /* the page area scrolls, never the window */
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.num {
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: color-mix(in srgb, var(--cue) 35%, transparent);
+}
+@layer base {
+  :focus-visible { outline: 2px solid var(--cue); outline-offset: 2px; border-radius: 4px; }
+}
+@layer base {  /* in the base layer, so a row can hide its own */
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
+
+/* ---- Motion. One curve and two speeds for the whole app; it shows what changed or that work is going on. */
+:root { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); --quick: 140ms; --calm: 240ms; }
+@keyframes page-in { from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(4px) scale(0.985); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: 200px 0; } }
+@keyframes tape { to { background-position: 40px 0; } }
+@keyframes scribble { 0% { stroke-dashoffset: 1; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sheen { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@keyframes breathe { 50% { opacity: 0.35; } }
+@keyframes open-down { from { opacity: 0; grid-template-rows: 0fr; } }
+
+.page-in { animation: page-in var(--calm) var(--ease); }
+.anim-pop { animation: pop-in 170ms var(--ease); }
+.anim-fade { animation: fade 170ms ease-out; }
+.leaving.anim-pop, .leaving .anim-pop { animation: pop-out 150ms ease-in forwards; }
+.leaving.anim-fade { animation: fade-out 170ms ease-in forwards; }
+.glide { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: transform var(--calm) var(--ease), width var(--calm) var(--ease), height var(--calm) var(--ease), opacity var(--quick); }
+.live-dot { animation: breathe 1.6s ease-in-out infinite; }
+/* opens to its own height, whatever that is */
+.unfold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--calm) var(--ease), opacity var(--quick); }
+.unfold > * { min-height: 0; overflow: hidden; }
+.unfold[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+
+/* the chat opens beside the work, and gives the room back when it closes */
+.dock { --dock: 380px; width: 0; transition: width 280ms var(--ease); }
+@media (max-width: 1279px) { .dock { --dock: 340px; } }
+.dock[data-open="true"] { width: var(--dock); animation: dock-in 280ms var(--ease); }
+@keyframes dock-in { from { width: 0; } }
+/* the pile: approved goes right, rejected goes left, the next one comes up */
+@keyframes fly-yes { to { transform: translate(120%, -6%) rotate(12deg); opacity: 0; } }
+@keyframes fly-no { to { transform: translate(-120%, 4%) rotate(-12deg); opacity: 0; } }
+@keyframes deck-in { from { transform: translate(9px, -7px) rotate(1.6deg) scale(0.98); filter: brightness(0.5); } }
+.fly-yes { animation: fly-yes 380ms cubic-bezier(0.4, 0, 0.8, 0.6) forwards; }
+.fly-no { animation: fly-no 380ms cubic-bezier(0.4, 0, 0.8, 0.6) forwards; }
+.deck-in { animation: deck-in 300ms var(--ease); }
+/* seek bar over a picture */
+.seek { appearance: none; height: 14px; background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)) center / 100% 3px no-repeat; cursor: pointer; }
+.seek::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; border-radius: 99px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.run-off { mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+/* a row that can be scrolled sideways fades where there is more */
+[data-more="right"] { mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+[data-more="left"] { mask-image: linear-gradient(270deg, #000 calc(100% - 32px), transparent); }
+[data-more="left right"] { mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 32px), transparent); }
+/* new project: each picture shows what that kind of project does, when you point at it */
+.art-lift, .art-wave, .art-slide { transition: transform 420ms var(--ease); transform-box: fill-box; }
+.art:hover .art-lift, .art[aria-checked="true"] .art-lift { transform: translateY(-5px) scale(1.06); transform-origin: 50% 100%; }
+.art:hover .art-wave, .art[aria-checked="true"] .art-wave { transform: rotate(4deg); transform-origin: 0 100%; }
+.art:hover .art-slide, .art[aria-checked="true"] .art-slide { transform: translateX(-7px); }
+/* the setting you asked for */
+@keyframes spot { 0%, 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } 18%, 70% { background: var(--cue-soft); box-shadow: 0 0 0 12px var(--cue-soft); } }
+.spot { border-radius: 6px; animation: spot 2.4s ease-out; }
+/* ruled paper that scrolls with the words */
+.ruled { background-image: linear-gradient(transparent 28px, var(--paper-line) 28px); background-size: 100% 29px; background-attachment: local; }
+.scribble path { stroke-dasharray: 1; animation: scribble 1.5s ease-in-out infinite; }
+.tick path { stroke-dasharray: 1; animation: draw 240ms ease-out; }
+.bar-live { background-image: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); background-size: 220% 100%; animation: sheen 2.2s linear infinite; }
+.frame { transition: transform var(--quick) var(--ease), box-shadow var(--quick); }
+.frame:hover, a:focus-visible > .frame { transform: translateY(-3px); box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.6); }
+.ask { position: relative; transition: border-color 160ms, box-shadow 160ms; }
+.ask:focus-within { border-color: var(--cue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cue) 14%, transparent); }
+.ask :focus-visible { outline-offset: -2px; }
+.ask textarea:focus-visible, .ask input:focus-visible { outline: none; }
+/* the cue light runs along the box while an answer is being worked out */
+.ask[data-busy="true"]::after { content: ""; position: absolute; left: 0; top: 0; z-index: 1; height: 2px; width: 30%; background: linear-gradient(90deg, transparent, var(--cue), transparent); animation: sweep 1.4s linear infinite; }
+.tape-run { background-image: repeating-linear-gradient(115deg, transparent 0 14px, var(--line-strong) 14px 20px); background-size: 40px 100%; animation: tape 1.4s linear infinite; }
+.skeleton { background: linear-gradient(90deg, var(--raised) 0, var(--line) 80px, var(--raised) 160px); background-size: 400px 100%; animation: shimmer 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .scribble path, .tick path { stroke-dashoffset: 0; }
+}
+
+/* react-flow theming */
+.react-flow__attribution { display: none; }
+.react-flow { --xy-background-color: var(--canvas); --xy-edge-stroke: var(--line-strong); }
+.react-flow__controls button { background: var(--panel); border-color: var(--line); color: var(--text); fill: var(--text); }
+.react-flow__controls button:hover { background: var(--raised); }
+.react-flow__edge.animated path { stroke: var(--cue); }

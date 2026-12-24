@@ -1,0 +1,31 @@
+# Copy of the settings you're most likely to change. Everything else: clipforge/config.py
+precision: max            # max = slowest + most precise, balanced = faster
+
+transcribe:
+  language: null          # null = auto. Or "en", "ur", "hi" to force one
+
+detect:
+  top_k: 12               # how many clips per stream
+  min_len: 12
+  max_len: 58
+
+edit:
+  layout: auto            # auto (learned from references) | blur_fill | face_crop | split | center_crop
+  caption_font: Arial Black   # any installed font, or drop a .ttf into assets/fonts
+  words_per_caption: 3
+  crf: 18                 # lower = better quality, bigger file
+
+youtube:
+  uploads_per_day: 6      # all channels together (API default limit is 100/day)
+  category_id: "20"       # 20 = Gaming, 27 = Education, 24 = Entertainment
+
+learner:
+  timezone: Asia/Karachi  # slots are planned in this time zone
+  min_gap_hours: 3        # never two posts on one channel closer than this
+  max_per_day: 4          # per channel ceiling - the learner tests 1..4 posts/day and keeps what works
+
+story:
+  llm: anthropic          # anthropic (best scripts) | ollama (free, runs locally)
+  anthropic_api_key: null # or set the ANTHROPIC_API_KEY environment variable
+  ollama_model: qwen2.5:7b
+  pexels_api_key: null    # free key at https://www.pexels.com/api/

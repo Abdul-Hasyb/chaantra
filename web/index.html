@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/icon.svg" />
+    <title>Chaantra</title>
+    <script>
+      try { const t = localStorage.getItem("theme"); if (t === "light") document.documentElement.classList.remove("dark"); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"><p id="opening" style="margin: 0; padding: 40vh 24px 0; text-align: center; font: 15px 'Segoe UI', sans-serif; color: #857d95">Opening Chaantra</p></div>
+    <script>
+      setTimeout(function () { var p = document.getElementById("opening"); if (p) p.textContent = "Chaantra couldn't open. Close this window and open Chaantra again."; }, 12000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

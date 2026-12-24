@@ -1,0 +1,22 @@
+# Open-source projects ClipForge builds on (all from GitHub / PyPI):
+yt-dlp[default]            # github.com/yt-dlp/yt-dlp - downloads YouTube/Twitch VODs and lives
+faster-whisper>=1.1.0      # github.com/SYSTRAN/faster-whisper - speech-to-text with word timings
+open_clip_torch            # github.com/mlfoundations/open_clip - visual "looks like my references"
+chat-downloader            # github.com/xenova/chat-downloader - Twitch chat replays
+edge-tts                   # github.com/rany2/edge-tts - free natural voices (English, Urdu, Hindi...)
+opencv-python              # face tracking (YuNet model from opencv_zoo, bundled in assets/models)
+google-api-python-client
+google-auth-oauthlib
+streamlit
+pandas
+numpy
+pyyaml
+pillow
+pytest
+# Chaantra interface + desktop app
+fastapi
+uvicorn
+python-multipart
+pywebview>=5.0           # github.com/r0x0r/pywebview - the app window (Edge WebView2, built into Windows)
+pystray                  # tray icon so the scheduler keeps running when the window is closed
+httpx                    # used by the tests

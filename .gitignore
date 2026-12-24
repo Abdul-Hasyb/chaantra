@@ -1,0 +1,11 @@
+.venv/
+workspace/
+secrets/
+config.yaml
+tests/_tmp/
+__pycache__/
+*.pyc
+ui_settings.yaml
+web/dist/
+web/node_modules/
+check_this_pc.txt
